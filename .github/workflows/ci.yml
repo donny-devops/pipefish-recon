@@ -17,15 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: 11d5960a326750d5838078e36cf38b85af677262 # actions/checkout@v4
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: 39008827e6b4319a349e9a42dfc90579dd25f1ca # dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
 
       - name: Rust Cache
-        uses: Swatinem/rust-cache@v2
+        uses: d1527c8f67ef9af357290475d4af4b0fab8f12e0 # Swatinem/rust-cache@v2
 
       - name: Cargo fmt check
         run: cargo fmt --manifest-path kernel/Cargo.toml -- --check
@@ -46,10 +46,10 @@ jobs:
         working-directory: dashboard
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: 11d5960a326750d5838078e36cf38b85af677262 # actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: 49933ea5288caeca8642d1e84afbd3f7d6820020 # actions/setup-node@v4
         with:
           node-version: "20"
           cache: npm

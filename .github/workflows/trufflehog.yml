@@ -24,11 +24,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: TruffleHog OSS
-        uses: trufflesecurity/trufflehog@v3.95.5
+        uses: d411fff7b8879a62509f3fa98c07f247ac089a51 # trufflesecurity/trufflehog@v3.95.5
         with:
           extra_args: --results=verified,unknown
