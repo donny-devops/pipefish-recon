@@ -4,24 +4,21 @@ PipeFish RECON versioning. Mission and constitution stay in [`RECON.md`](./RECON
 [`SOUL.md`](./SOUL.md), and [`POLICY.md`](./POLICY.md). This file is **what ships
 when**, not the design target.
 
-## v0.2.0 (this branch)
+## v0.3.0 (this branch)
 
-Bootable kernel plus operator surface:
+Bootable kernel plus the passive threat-intel pipeline:
 
-- Deny-by-default tool ACL loaded from `POLICY.md` §2 at boot
-- RECON-A1 … A5 spawned from `main` as long-running bus citizens
-- Every `BusEvent` fanned out to `./audit_log.jsonl` (full stream, not dx-only ticks)
-- Operator HTTP on `127.0.0.1:8080` (`/health`, `/api/status`, `/api/events`, `/api/policy`)
-- Next.js 15 dashboard in `dashboard/` reading that API
+- Canonical `ThreatSignal` schema with normalization and validation
+- RECON-A1 SIEM webhook ingest (`POST /api/signals`, ACL-gated) with 30-day
+  rolling dedup
+- RECON-A1 NVD API 2.0 poller behind the `live-feeds` Cargo feature
+- RECON-A2 deterministic MITRE ATT&CK enrichment (keyword-based stub)
+- RECON-A3 deterministic severity router (impact × exploit-availability ×
+  exposure) with POLICY §1 routing
+- Operator API `GET /api/signals` + dashboard `/signals` page
 
-Not in v0.2.0: live CVE/NVD polling, LLM providers, nftables/WAF, `POLICY.md.sig`
-boot refusal, SLH-DSA-SHA2-128s, Google Sheets/Drive, browser LibOQS WASM.
-
-## v0.3
-
-- Canonical `ThreatSignal` schema
-- RECON-A1 NVD / CVE poller (and optional webhook ingest)
-- RECON-A3 deterministic severity router (`CRITICAL`/`HIGH`/`MEDIUM`/`LOW`)
+Not in v0.3.0: LLM providers, nftables/WAF apply, `POLICY.md.sig` boot refusal,
+SLH-DSA-SHA2-128s, Google Sheets/Drive, browser LibOQS WASM.
 
 ## v0.4
 

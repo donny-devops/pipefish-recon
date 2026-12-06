@@ -1,6 +1,7 @@
 import type {
   HealthResponse,
   PolicyMatrix,
+  SignalsResponse,
   StatusResponse,
   BusEvent,
 } from "./types";
@@ -30,4 +31,8 @@ export function fetchRecentEvents(): Promise<BusEvent[]> {
 
 export function fetchPolicy(): Promise<PolicyMatrix> {
   return getJson("/api/policy");
+}
+
+export function fetchSignals(): Promise<SignalsResponse> {
+  return getJson("/api/signals?limit=100");
 }

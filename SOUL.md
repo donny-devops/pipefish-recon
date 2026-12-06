@@ -3,6 +3,11 @@
 This document defines the five RECON agents — their missions, allowed
 tools, escalation behavior, and commit scopes.
 
+**Implementation note (v0.3.0):** A1 ingests via the operator webhook and
+the feature-gated NVD poller; A2's synthesis is deterministic keyword
+enrichment (LLM-backed RAG is pending providers); A3's router is live.
+A4/A5 remain stubs — their tools have no MCP servers yet.
+
 ---
 
 ## RECON-A1 — Signal Ingestion & Normalization

@@ -11,7 +11,7 @@ agents may and may not do at runtime. The intended kernel behavior: the
 any cross-context dispatch that violates it. Violations are emitted as
 `chore(core): policy denied …` commit events.
 
-### Implementation status (kernel v0.2.0)
+### Implementation status (kernel v0.3.0)
 
 Verified against `kernel/src`:
 
@@ -22,12 +22,18 @@ Verified against `kernel/src`:
   signing-key slot stays `None`.
 - `ToolContext::check_dispatch` consults that ACL. The MCP registry is
   still empty — no live tool servers.
+- A1 signal intake is live: operator `POST /api/signals` is ACL-gated on
+  `(recon-a1, siem-webhook)` and refusals emit `chore(core): policy denied …`;
+  the NVD poller (`live-feeds` feature) checks `(recon-a1, nvd-feed)`.
+- A3 routing implements §1 gates deterministically: CRITICAL → HIL queue,
+  HIGH → policy gate, LOW/MEDIUM → autonomous. A4 does not yet consume
+  routed signals (no enforcement actions exist to gate).
 - `POLICY.md.sig` is **not** verified (see [`ROADMAP.md`](./ROADMAP.md) v0.4).
 - Optional `pq-crypto` signatures use `SphincsShake128sSimple`, not the
   SLH-DSA-SHA2-128s parameter set named in the signed-policy note above.
 
-Treat the escalation, network-mutation, and key-management sections as the
-constitution to implement. The ACL table is live.
+Treat the network-mutation and key-management sections as the constitution
+to implement. The ACL table and §1 routing are live.
 
 ---
 
@@ -108,9 +114,11 @@ Any (agent, tool) pair not explicitly listed is **denied by default**.
 - Retention: **7 years** for audit rows, **2 years** for raw signal
   payloads, **indefinite** for signed threat reports and AI-BOMs.
 
-  Implementation note: v0.2 `DxContext` subscribes to the full bus fan-out
-  and appends every `BusEvent` to `./audit_log.jsonl`. Google Sheets sync
-  is not configured (`ROADMAP.md` v0.6).
+  Implementation note: v0.3 `DxContext` subscribes to the full bus fan-out
+  and appends every `BusEvent` to `./audit_log.jsonl` — including the
+  `threat_signal` / `threat_context` / `routing_decision` payloads, so the
+  A1 → A2 → A3 pipeline is fully reconstructable from the audit log.
+  Google Sheets sync is not configured (`ROADMAP.md` v0.6).
 
 ---
 

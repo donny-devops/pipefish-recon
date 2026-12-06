@@ -17,6 +17,7 @@ use crate::commits::engine::CommitEngine;
 use crate::events::{BusEvent, CommitType, ContextId, ContextScope};
 use crate::mcp::policy::ToolPolicy;
 use crate::operator::{self, OperatorState, DEFAULT_BIND, RING_CAPACITY};
+use crate::signals::IntakeItem;
 
 pub struct DxContext {
     bus_tx: mpsc::Sender<BusEvent>,
@@ -34,13 +35,17 @@ impl DxContext {
         bus_rx: mpsc::Receiver<BusEvent>,
         policy: Arc<ToolPolicy>,
         bind: impl Into<String>,
+        intake_tx: mpsc::Sender<IntakeItem>,
     ) -> Self {
+        let state = OperatorState::new(policy, RING_CAPACITY)
+            .with_intake(intake_tx)
+            .with_bus(bus_tx.clone());
         Self {
             bus_tx,
             bus_rx: Mutex::new(bus_rx),
             audit_path: PathBuf::from("audit_log.jsonl"),
             engine: CommitEngine::new(),
-            state: OperatorState::new(policy, RING_CAPACITY),
+            state,
             bind: bind.into(),
         }
     }
@@ -141,8 +146,9 @@ mod tests {
 
         let (bus, tx, dx_rx) = BusContext::new();
         let policy = Arc::new(ToolPolicy::new());
-        let dx =
-            DxContext::new(tx.clone(), dx_rx, policy, "127.0.0.1:0").with_audit_path(path.clone());
+        let (intake_tx, _intake_rx) = mpsc::channel(8);
+        let dx = DxContext::new(tx.clone(), dx_rx, policy, "127.0.0.1:0", intake_tx)
+            .with_audit_path(path.clone());
 
         let bus_handle = tokio::spawn(async move { bus.run().await });
         let dx_handle = tokio::spawn(async move { dx.audit_loop().await });

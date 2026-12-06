@@ -33,3 +33,22 @@ export type PolicyMatrix = {
 export type HealthResponse = {
   status: string;
 };
+
+export type SignalRow = {
+  id: string;
+  external_id: string;
+  source: string;
+  title: string;
+  cvss: number | null;
+  exploit_available: boolean;
+  published: string;
+  received: string;
+  severity: string | null;
+  route: string | null;
+  techniques: string[];
+};
+
+export type SignalsResponse = {
+  signals: SignalRow[];
+  tally: Record<string, number>;
+};

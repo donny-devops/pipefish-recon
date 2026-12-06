@@ -206,6 +206,57 @@ td.hil {
   text-transform: uppercase;
 }
 
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.badge.critical {
+  color: #ffffff;
+  background: #5a1220;
+  border-color: var(--deny);
+}
+
+.badge.high {
+  color: var(--deny);
+  background: #2a1216;
+  border-color: var(--deny);
+}
+
+.badge.medium {
+  color: var(--amber);
+  background: #2a230e;
+  border-color: var(--amber);
+}
+
+.badge.low {
+  color: var(--mint);
+  background: #10291f;
+  border-color: var(--mint);
+}
+
+.badge.pending {
+  color: var(--muted);
+}
+
+.tally {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tally .badge {
+  font-size: 12px;
+  padding: 4px 12px;
+}
+
 .lede {
   margin: 0 0 20px;
   color: var(--muted);

@@ -6,14 +6,21 @@ agents as first-class OS citizens, the way Unix treats processes. Agents
 observe, reason, decide, and act under a constitutional policy boundary that
 is itself cryptographically signed.
 
-## Current kernel (v0.2.0)
+## Current kernel (v0.3.0)
 
 The running binary loads `POLICY.md` §2 as a deny-by-default tool ACL, spawns
 RECON-A1 … A5 as long-running bus citizens, fans every `BusEvent` into
 `audit_log.jsonl`, and serves a localhost operator API plus Next.js dashboard.
 
-It does **not** yet ingest CVE feeds, call LLMs, apply nftables rules, or
-verify `POLICY.md.sig` at boot. Those missions stay in this document and
+The passive pipeline is live: A1 ingests signals (SIEM webhook; NVD poller
+with `--features live-feeds`), normalizes them to the canonical
+`ThreatSignal` schema, and dedups on a 30-day rolling window; A2 enriches
+each signal with deterministic MITRE ATT&CK techniques; A3 classifies
+severity (impact × exploit-availability × exposure) and routes per
+POLICY.md §1.
+
+It does **not** yet call LLMs, apply nftables rules, or verify
+`POLICY.md.sig` at boot. Those missions stay in this document and
 [`SOUL.md`](./SOUL.md); shipping order is [`ROADMAP.md`](./ROADMAP.md).
 
 Developer setup: [`README.md`](./README.md).
@@ -53,8 +60,9 @@ Developer setup: [`README.md`](./README.md).
 | **RECON-A5** | Governance & Audit Governor (FIPS, AI-BOM, signed reports) |
 
 Role details, allowed tools, and example commits: [`SOUL.md`](./SOUL.md).
-The §2 tool ACL in `POLICY.md` is loaded at boot. Agents still do not call
-those tools.
+The §2 tool ACL in `POLICY.md` is loaded at boot. A1 ingests via the
+operator webhook (and the feature-gated NVD poller); A2/A3 run deterministic
+synthesis and routing. A4/A5 remain stubs pending MCP tool servers.
 
 ## Further reading
 

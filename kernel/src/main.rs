@@ -46,7 +46,7 @@ fn operator_bind() -> Result<String> {
 async fn main() -> Result<()> {
     init_tracing();
 
-    println!("PipeFish RECON Agentic OS v0.2.0 — kernel online");
+    println!("PipeFish RECON Agentic OS v0.3.0 — kernel online");
     info!("kernel boot sequence initiated");
 
     let policy = Arc::new(
@@ -58,13 +58,16 @@ async fn main() -> Result<()> {
     info!(bind = %bind, "operator API bind address");
 
     let (bus, bus_tx, dx_rx) = BusContext::new();
+    let events_pub = bus.publisher();
+    let (intake_tx, intake_rx) = tokio::sync::mpsc::channel(256);
+
     let core = CoreContext::new(bus_tx.clone(), policy.clone());
     let llm = LlmContext::new(bus_tx.clone());
     let tool = ToolContext::new(bus_tx.clone(), policy.clone());
-    let dx = DxContext::new(bus_tx.clone(), dx_rx, policy, bind);
-    let a1 = ReconA1::new(bus_tx.clone());
-    let a2 = ReconA2::new(bus_tx.clone());
-    let a3 = ReconA3::new(bus_tx.clone());
+    let dx = DxContext::new(bus_tx.clone(), dx_rx, policy.clone(), bind, intake_tx);
+    let a1 = ReconA1::new(bus_tx.clone(), intake_rx, policy.clone());
+    let a2 = ReconA2::new(bus_tx.clone(), events_pub.subscribe());
+    let a3 = ReconA3::new(bus_tx.clone(), events_pub.subscribe());
     let a4 = ReconA4::new(bus_tx.clone());
     let a5 = ReconA5::new(bus_tx);
 

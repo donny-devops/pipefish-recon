@@ -139,6 +139,18 @@ pub enum Severity {
     Info,
 }
 
+impl Severity {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Severity::Critical => "critical",
+            Severity::High => "high",
+            Severity::Medium => "medium",
+            Severity::Low => "low",
+            Severity::Info => "info",
+        }
+    }
+}
+
 impl BusEvent {
     pub fn new(
         source: ContextId,

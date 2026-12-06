@@ -15,3 +15,4 @@ pub mod events;
 pub mod feedback;
 pub mod mcp;
 pub mod operator;
+pub mod signals;

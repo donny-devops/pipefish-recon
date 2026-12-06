@@ -24,6 +24,7 @@ export default function RootLayout({
             </div>
             <nav>
               <Link href="/">Status</Link>
+              <Link href="/signals">Signals</Link>
               <Link href="/events">Events</Link>
               <Link href="/policy">Policy</Link>
               <Link href="/agents">Agents</Link>
