@@ -80,6 +80,10 @@ pub fn correction_rate() -> Result<(usize, usize, f64)> {
             }
         }
     }
-    let rate = if total == 0 { 0.0 } else { edited as f64 / total as f64 };
+    let rate = if total == 0 {
+        0.0
+    } else {
+        edited as f64 / total as f64
+    };
     Ok((total, edited, rate))
 }
